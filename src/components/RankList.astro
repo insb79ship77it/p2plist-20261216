@@ -1,0 +1,46 @@
+---
+// src/components/RankList.astro
+import { RANKINGS } from '../data/rankings';
+
+interface Props {
+  heading?: string;
+  headingTag?: 'h1' | 'h2';
+}
+
+const { heading = '추천 플랫폼 순위', headingTag = 'h2' } = Astro.props;
+const HeadingTag = headingTag;
+---
+
+<section class="rank-section" aria-label={heading}>
+  <div class="section-head">
+    <HeadingTag>{heading}</HeadingTag>
+    <span>안내 기준 업데이트</span>
+  </div>
+
+  <div class="rank-list">
+    {RANKINGS.map((item) => (
+      <article class="rank-card">
+        <span class="rank-num">{item.rank}</span>
+        <div class="rank-logo">
+          <img src={item.logoSrc} alt={item.name} loading="lazy" />
+        </div>
+        <div class="rank-body">
+          <div class="rank-title-row">
+            <span class="site-name">{item.name}</span>
+            <span class="badge">{item.badge}</span>
+          </div>
+          <p class="rank-desc">{item.description}</p>
+        </div>
+        <div
+          class="outbound-trigger"
+          data-join={item.joinKey}
+          role="button"
+          tabindex="0"
+          aria-label={`${item.name} 이동 페이지 열기`}
+        >
+          바로가기
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
