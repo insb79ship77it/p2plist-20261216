@@ -73,8 +73,15 @@ const targetMapJson = JSON.stringify(
     (() => {
       const targetMap = JSON.parse(targetMapJson);
       const params = new URLSearchParams(window.location.search);
-      const joinKey = params.get('join') || '';
-      const destUrl = targetMap[joinKey] || 'https://www.google.com/search?q=%EA%BF%80%ED%8C%8C%EC%9D%BC';
+      let joinKey = params.get('join') || '';
+
+      if (!joinKey) {
+        try {
+          joinKey = localStorage.getItem('pending_join_key') || '';
+        } catch (_) {}
+      }
+
+      const destUrl = targetMap[joinKey] || '/';
 
       const manualLink = document.getElementById('manual-link');
       const statusText = document.getElementById('status-text');
