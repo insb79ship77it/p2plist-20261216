@@ -2,8 +2,13 @@
 // src/pages/loading.astro
 import { RANKING_MAP } from '../data/rankings';
 
-const targetMapJson = JSON.stringify(
-  Object.fromEntries(Object.entries(RANKING_MAP).map(([key, item]) => [key, item.targetUrl]))
+const siteMapJson = JSON.stringify(
+  Object.fromEntries(
+    Object.entries(RANKING_MAP).map(([key, item]) => [
+      key,
+      { name: item.name, url: item.targetUrl },
+    ])
+  )
 );
 ---
 
@@ -12,7 +17,7 @@ const targetMapJson = JSON.stringify(
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>연결 중입니다...</title>
+  <title>로딩중</title>
   <link
     rel="stylesheet"
     as="style"
@@ -59,41 +64,49 @@ const targetMapJson = JSON.stringify(
       color: #6b7280;
       text-decoration: none;
     }
+    .is-hidden {
+      display: none;
+    }
   </style>
 </head>
 <body>
-  <div class="box">
-    <h1>로딩 중입니다</h1>
+  <div id="loading-box" class="box is-hidden">
+    <h1 id="loading-title">로딩중.</h1>
     <p id="status-text">1초 후 선택한 페이지로 이동합니다.</p>
-    <a id="manual-link" class="manual-link" href="/">바로 이동하기</a>
+    <a id="manual-link" class="manual-link" href="#">바로가기</a>
     <a class="home-link" href="/">전체 순위로 돌아가기</a>
   </div>
 
-  <script define:vars={{ targetMapJson }}>
+  <script define:vars={{ siteMapJson }}>
     (() => {
-      const targetMap = JSON.parse(targetMapJson);
+      const siteMap = JSON.parse(siteMapJson);
       const params = new URLSearchParams(window.location.search);
-      let joinKey = params.get('join') || '';
+      const joinKey = (params.get('join') || '').trim();
+      const site = siteMap[joinKey];
 
-      if (!joinKey) {
+      // ?join=... 파라미터가 없거나 등록되지 않은 키면 아무 화면도 띄우지 않고 이동도 하지 않음
+      if (!site) {
         try {
-          joinKey = localStorage.getItem('pending_join_key') || '';
+          localStorage.removeItem('pending_join_key');
         } catch (_) {}
+        return;
       }
 
-      const destUrl = targetMap[joinKey] || '/';
-
+      const box = document.getElementById('loading-box');
       const manualLink = document.getElementById('manual-link');
       const statusText = document.getElementById('status-text');
+
+      if (box) box.classList.remove('is-hidden');
       if (manualLink) {
-        manualLink.setAttribute('href', destUrl);
+        manualLink.textContent = `${site.name} 바로가기`;
+        manualLink.setAttribute('href', site.url);
       }
 
       let navigated = false;
       const goNow = () => {
         if (navigated) return;
         navigated = true;
-        window.location.replace(destUrl);
+        window.location.replace(site.url);
       };
 
       manualLink?.addEventListener('click', (e) => {
