@@ -17,7 +17,8 @@ const siteMapJson = JSON.stringify(
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>로딩중</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <title>로딩중.</title>
   <link
     rel="stylesheet"
     as="style"
@@ -73,7 +74,12 @@ const siteMapJson = JSON.stringify(
   <div id="loading-box" class="box is-hidden">
     <h1 id="loading-title">로딩중.</h1>
     <p id="status-text">1초 후 선택한 페이지로 이동합니다.</p>
-    <a id="manual-link" class="manual-link" href="#">바로가기</a>
+    <a
+      id="manual-link"
+      class="manual-link"
+      href="#"
+      rel="nofollow noopener sponsored"
+    >바로가기</a>
     <a class="home-link" href="/">전체 순위로 돌아가기</a>
   </div>
 
@@ -84,7 +90,6 @@ const siteMapJson = JSON.stringify(
       const joinKey = (params.get('join') || '').trim();
       const site = siteMap[joinKey];
 
-      // ?join=... 파라미터가 없거나 등록되지 않은 키면 아무 화면도 띄우지 않고 이동도 하지 않음
       if (!site) {
         try {
           localStorage.removeItem('pending_join_key');
@@ -100,6 +105,7 @@ const siteMapJson = JSON.stringify(
       if (manualLink) {
         manualLink.textContent = `${site.name} 바로가기`;
         manualLink.setAttribute('href', site.url);
+        manualLink.setAttribute('rel', 'nofollow noopener sponsored');
       }
 
       let navigated = false;
