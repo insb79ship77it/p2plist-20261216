@@ -3,6 +3,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import RankList from '../components/RankList.astro';
 
+
 const GUIDES = [
   { id: 'g1', title: '1. 가입 혜택 및 포인트 구조 확인', body: '무료 지급 포인트와 이벤트 포인트는 적용 조건과 유효기간이 다를 수 있으므로 가입 전 안내를 확인합니다.' },
   { id: 'g2', title: '2. 간편 로그인 및 계정 분리', body: 'SNS 연동 또는 별도 계정 사용 시 본인 인증 여부와 계정 관리 방식을 구분해 두는 것이 편리합니다.' },
@@ -36,5 +37,124 @@ const GUIDES = [
         ))}
       </div>
     </section>
+
+---
+// src/pages/index.astro 안의 가이드 데이터
+const USAGE_GUIDES = [
+  {
+    step: '01',
+    title: '무료 포인트와 이벤트 혜택의 유효기간 확인하기',
+    accent: '#ea580c',
+    tint: '#fff7ed',
+    summary:
+      '플랫폼마다 가입 지급 포인트, 본인인증 보너스, 시간대별 혜택의 명칭과 적용 조건이 다릅니다. 혜택 수치만 보기보다 실제 사용 가능한 조건과 기한을 먼저 확인하는 것이 좋습니다.',
+    bullets: [
+      '단기 이벤트 포인트와 기본 지급 포인트 구분',
+      '특정 시간대·모바일 전용 혜택 적용 여부 확인',
+      '추가 인증 단계가 필요한 보너스 조건 점검',
+      '중복 지급 제한 및 계정당 1회 기준 확인',
+    ],
+  },
+  {
+    step: '02',
+    title: '자료 선택 전 기본 정보와 구성 먼저 살펴보기',
+    accent: '#0d9488',
+    tint: '#f0fdfa',
+    summary:
+      '제목만 보고 바로 이동하거나 이용하기보다 등록 시점, 용량, 상세 설명을 가볍게 훑어보면 불필요한 혼선을 줄일 수 있습니다. 비교 목록에서는 각 사이트의 특징을 나란히 놓고 자신에게 맞는 곳을 고르는 과정이 핵심입니다.',
+    bullets: [
+      '최신 업데이트 시점과 안내 문구 확인',
+      '파일 용량 대비 보유 포인트 여유 점검',
+      '이용 환경(PC·모바일) 호환 여부 확인',
+      '중복 확인 및 불필요한 이동 줄이기',
+    ],
+  },
+  {
+    step: '03',
+    title: '계정 보안과 기기 관리 습관 들이기',
+    accent: '#4f46e5',
+    tint: '#eef2ff',
+    summary:
+      '여러 서비스를 비교하거나 외부 링크를 통해 이동할 때는 브라우저 세션과 계정 보안을 깔끔하게 유지하는 편이 안전합니다. 공용 PC나 공유 환경에서는 이용 후 세션을 정리하는 습관이 중요합니다.',
+    bullets: [
+      '공용 기기 이용 후 로그아웃 및 탭 정리',
+      '비밀번호 재사용 방지 및 주기적 변경',
+      '비정상 로그인 알림 및 보안 설정 확인',
+      '불필요한 확장 프로그램·팝업 차단 상태 유지',
+    ],
+  },
+  {
+    step: '04',
+    title: '자신의 이용 빈도에 맞는 혜택 구조 고르기',
+    accent: '#0284c7',
+    tint: '#f0f9ff',
+    summary:
+      '가끔씩 가볍게 둘러보는 경우와 일정 기간 집중적으로 이용하는 경우 유리한 구성이 다를 수 있습니다. 각 플랫폼이 내세우는 기본 혜택과 부가 기능의 차이를 비교해 무리 없는 선택을 하는 것이 좋습니다.',
+    bullets: [
+      '간헐적 이용자: 초기 제공·간편 혜택 중심 비교',
+      '반복 이용자: UI 편의성과 상시 이벤트 구조 비교',
+      '실제 체감 혜택과 안내 조건의 차이 확인',
+      '목적에 맞지 않는 과도한 혜택 조건 피하기',
+    ],
+  },
+  {
+    step: '05',
+    title: '플랫폼 정책과 기본 이용 수칙 지키기',
+    accent: '#7c3aed',
+    tint: '#f5f3ff',
+    summary:
+      '각 플랫폼은 자체적인 운영 정책과 커뮤니티·이용 수칙을 두고 있습니다. 안내 페이지는 비교와 정보 정리를 목적으로 제공되므로, 실제 이용 시에는 해당 서비스의 공식 약관과 관련 법령을 따르셔야 합니다.',
+    bullets: [
+      '각 플랫폼의 공식 이용약관 및 공지 확인',
+      '저작권 및 권리 보호 관련 기본 수칙 준수',
+      '비공식 우회 경로 대신 안내된 절차 활용',
+      '변동될 수 있는 프로모션 조건 수시 점검',
+    ],
+  },
+];
+---
+
+<!-- FAQ 섹션 아래에 추가 -->
+<section class="guide-section" aria-labelledby="p2p-usage-guide-heading">
+  <div class="container">
+    <div class="guide-header">
+      <span class="guide-eyebrow">USAGE GUIDE</span>
+      <h2 id="p2p-usage-guide-heading">P2P 사이트 이용 가이드</h2>
+      <p>
+        플랫폼을 비교하고 이용할 때 실수를 줄이고 필요한 정보를 빠르게 파악할 수 있도록
+        핵심 기준을 다섯 가지 주제로 정리했습니다.
+      </p>
+    </div>
+
+    <div class="guide-grid">
+      {USAGE_GUIDES.map((guide) => (
+        <article
+          class="guide-card"
+          style={`--guide-accent:${guide.accent};--guide-tint:${guide.tint};`}
+        >
+          <div class="guide-card-top">
+            <span class="guide-step">{guide.step}</span>
+            <h3>{guide.title}</h3>
+          </div>
+          <p>{guide.summary}</p>
+          <ul class="guide-points">
+            {guide.bullets.map((point) => (
+              <li>{point}</li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+
+    <div class="guide-note-box">
+      <span class="guide-note-tag">안내</span>
+      <p>
+        각 플랫폼의 무료 포인트, 이벤트 및 운영 정책은 시점에 따라 변경될 수 있습니다.
+        이동 후 해당 서비스 페이지에서 최신 안내 사항을 다시 한 번 확인해 주세요.
+      </p>
+    </div>
+  </div>
+</section>
+
   </main>
 </BaseLayout>
