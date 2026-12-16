@@ -73,7 +73,7 @@ export const RANKINGS: RankingItem[] = [
     name: '파일스타',
     logoText: 'STAR',
     logoColor: '#F52C48',
-    logoBg: '#C0C0C0',
+    logoBg: '#EADFE1',
     badge: '10G 포인트 즉시지급 및 이벤트 UP!',
     description: 'SNS이벤트나 전용APP의 이벤트 다양한 자료구성이 돋보이는 사이트입니다..',
     targetUrl: 'https://www.google.com/search?q=filestar',
