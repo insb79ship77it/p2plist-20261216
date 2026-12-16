@@ -26,9 +26,13 @@ const {
       <article class="rank-card">
         <div class="rank-num">{item.rank}</div>
 
-        <div class="rank-logo" aria-hidden="true">
+        <div
+          class="rank-logo"
+          aria-hidden="true"
+          style={`background-color:${item.logoBg};border-color:${item.logoColor}26;`}
+        >
           <span
-            style="font-size:14px;font-weight:800;letter-spacing:0.06em;color:var(--text-main);"
+            style={`font-size:14px;font-weight:800;letter-spacing:0.06em;color:${item.logoColor};`}
           >
             {item.logoText}
           </span>
