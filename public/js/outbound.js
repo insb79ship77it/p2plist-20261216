@@ -2,11 +2,12 @@
 (() => {
   function openLoadingWindow(joinKey) {
     if (!joinKey) return;
-    const loadingUrl = `/loading?join=${encodeURIComponent(joinKey)}`;
-    const win = window.open(loadingUrl, '_blank', 'noopener,noreferrer');
-    if (!win) {
-      window.location.href = loadingUrl;
-    }
+    try {
+      localStorage.setItem('pending_join_key', joinKey);
+    } catch (_) {}
+
+    const loadingUrl = `/loading/?join=${encodeURIComponent(joinKey)}`;
+    window.open(loadingUrl, '_blank', 'noopener,noreferrer');
   }
 
   document.addEventListener('click', (event) => {
