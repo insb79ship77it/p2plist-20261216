@@ -69,6 +69,17 @@ export const RANKINGS: RankingItem[] = [
   },
   {
     rank: 6,
+    joinKey: 'filestar',
+    name: '파일스타',
+    logoText: 'STAR',
+    logoColor: '#B45309',
+    logoBg: '#FFFBEB',
+    badge: '가입 즉시 무료 포인트 적립',
+    description: '다양한 콘텐츠 카테고리와 기본 적립 혜택을 갖춘 비교 대상 사이트입니다.',
+    targetUrl: 'https://www.google.com/search?q=filestar',
+  },
+  {
+    rank: 7,
     joinKey: 'filemong',
     name: '파일몽',
     logoText: 'MONG',
