@@ -1,0 +1,52 @@
+---
+// src/pages/faq.astro
+import BaseLayout from '../layouts/BaseLayout.astro';
+import RankList from '../components/RankList.astro';
+
+const FAQS = [
+  {
+    q: '무료 포인트는 가입 즉시 바로 쓸 수 있나요?',
+    a: '플랫폼 정책에 따라 가입 즉시 적립되는 경우도 있고, 본인 인증이나 이벤트 조건 충족 후 지급되는 경우도 있습니다.',
+  },
+  {
+    q: '순위 기준과 혜택 문구는 어떻게 반영되나요?',
+    a: '중앙 순위 데이터 파일(rankings.ts)을 기준으로 순위 리스트가 구성되며, 각 플랫폼의 혜택 안내를 요약해 제공합니다.',
+  },
+  {
+    q: '바로가기 클릭 시 중간 로딩 화면이 뜨는 이유는 무엇인가요?',
+    a: '새 창 연결 안내와 함께 수동 이동 링크를 제공하고, 1초 뒤 목적지 주소로 이동하도록 구성했기 때문입니다.',
+  },
+  {
+    q: '추가 정보 글은 어디서 볼 수 있나요?',
+    a: '상단 메뉴의 정보 블로그(/info)에서 주제별 안내 글 목록과 상세 내용을 확인할 수 있습니다.',
+  },
+];
+---
+
+<BaseLayout
+  title="자주 묻는 질문(FAQ) 및 이용안내"
+  description="포인트 지급 기준, 바로가기 이동 방식, 이용 시 자주 묻는 질문을 정리했습니다."
+  activePath="/faq"
+>
+  <main class="container">
+    <RankList heading="추천 플랫폼 순위" headingTag="h1" />
+
+    <section class="content-section" aria-label="자주 묻는 질문">
+      <div class="content-header">
+        <h2>자주 묻는 질문 (FAQ)</h2>
+        <p>이용 과정에서 궁금한 점을 빠르게 확인해 보세요.</p>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        {FAQS.map((item) => (
+          <article style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:18px 20px;">
+            <h3 style="font-size:15px;font-weight:700;margin-bottom:6px;">
+              <span style="color:var(--accent);margin-right:6px;">Q.</span>{item.q}
+            </h3>
+            <p style="font-size:14px;color:var(--text-sub);">{item.a}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+  </main>
+</BaseLayout>
