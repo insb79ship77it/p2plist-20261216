@@ -1,0 +1,48 @@
+---
+// src/pages/info/index.astro
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import RankList from '../../components/RankList.astro';
+import { getPublishedInfoPosts } from '../../utils/posts';
+
+const allPosts = await getCollection('info');
+const publishedPosts = getPublishedInfoPosts(allPosts);
+---
+
+<BaseLayout
+  title="정보 블로그 목록"
+  description="플랫폼 이용 팁, 포인트 확인 요령, 보안 점검 등 안내 글 목록입니다."
+  activePath="/info"
+>
+  <main class="container">
+    <RankList heading="추천 플랫폼 순위" headingTag="h2" />
+
+    <section class="content-section" aria-label="정보 블로그 글 목록">
+      <div class="content-header">
+        <h1>정보 블로그</h1>
+        <p>등록된 안내 글을 선택하면 상세 페이지로 이동합니다.</p>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        {publishedPosts.map((post) => (
+          <article style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:20px 22px;">
+            <div style="font-size:12px;color:var(--text-muted);margin-bottom:6px;">
+              {post.data.pubDate.slice(0, 10)}
+            </div>
+            <h2 style="font-size:17px;font-weight:700;margin-bottom:8px;">
+              <a href={`/info/${post.slug}`} style="color:var(--text-main);">
+                {post.data.title}
+              </a>
+            </h2>
+            <p style="font-size:14px;color:var(--text-sub);margin-bottom:12px;">
+              {post.data.summary}
+            </p>
+            <a href={`/info/${post.slug}`} style="font-size:13px;font-weight:600;color:var(--accent);">
+              글 읽기 →
+            </a>
+          </article>
+        ))}
+      </div>
+    </section>
+  </main>
+</BaseLayout>
