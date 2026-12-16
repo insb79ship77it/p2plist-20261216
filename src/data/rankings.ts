@@ -57,15 +57,6 @@ export const RANKINGS: RankingItem[] = [
   },
   {
     rank: 6,
-    joinKey: 'filesat',
-    name: '파일샛',
-    badge: '신규 가입 무료 포인트 지급',
-    description: '깔끔한 인터페이스와 기본 무료 포인트 혜택을 제공하는 플랫폼입니다.',
-    logoSrc: '/image/2_filesat.gif',
-    targetUrl: 'https://www.google.com/search?q=%ED%8C%8C%EC%9D%BC%EC%83%BF',
-  },
-  {
-    rank: 7,
     joinKey: 'filemong',
     name: '파일몽',
     badge: '가입 즉시 무료 포인트 적립',
