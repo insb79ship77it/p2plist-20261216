@@ -1,0 +1,40 @@
+---
+// src/pages/index.astro
+import BaseLayout from '../layouts/BaseLayout.astro';
+import RankList from '../components/RankList.astro';
+
+const GUIDES = [
+  { id: 'g1', title: '1. 가입 혜택 및 포인트 구조 확인', body: '무료 지급 포인트와 이벤트 포인트는 적용 조건과 유효기간이 다를 수 있으므로 가입 전 안내를 확인합니다.' },
+  { id: 'g2', title: '2. 간편 로그인 및 계정 분리', body: 'SNS 연동 또는 별도 계정 사용 시 본인 인증 여부와 계정 관리 방식을 구분해 두는 것이 편리합니다.' },
+  { id: 'g3', title: '3. 이용 시간대 및 할인 정책', body: '특정 시간대 할인이나 적립 이벤트가 운영되는지 확인하면 포인트 소모를 줄이는 데 도움이 됩니다.' },
+  { id: 'g4', title: '4. 설치 옵션 및 프로그램 점검', body: '전용 프로그램 설치 시 불필요한 추가 선택 항목이 있는지 확인하고 공식 안내 경로를 이용합니다.' },
+  { id: 'g5', title: '5. 중복 이용 및 포인트 관리', body: '여러 서비스를 비교할 때 각 계정의 잔여 용량과 만료 예정 포인트를 주기적으로 점검합니다.' },
+  { id: 'g6', title: '6. 보안 수칙 및 주의사항', body: '공용 기기 사용 자제, 비밀번호 관리, 출처 불명 파일 주의 등 기본 보안 수칙을 지킵니다.' },
+];
+---
+
+<BaseLayout
+  title="플랫폼 순위 및 이용 핵심 정리"
+  description="주요 플랫폼 순위 비교와 이용 전 확인해야 할 핵심 체크리스트 6가지를 안내합니다."
+  activePath="/"
+>
+  <main class="container">
+    <RankList heading="플랫폼 비교 순위" headingTag="h1" />
+
+    <section class="content-section" aria-label="이용 핵심 정리">
+      <div class="content-header">
+        <h2>이용 핵심 정리 및 점검 항목 (6가지)</h2>
+        <p>서비스 이용 전 확인하면 좋은 주요 기준을 정리했습니다.</p>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        {GUIDES.map((g) => (
+          <article id={g.id} style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:18px 20px;">
+            <h3 style="font-size:15px;font-weight:700;margin-bottom:6px;">{g.title}</h3>
+            <p style="font-size:14px;color:var(--text-sub);">{g.body}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+  </main>
+</BaseLayout>
