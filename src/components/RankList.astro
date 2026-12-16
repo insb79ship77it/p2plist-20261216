@@ -4,26 +4,36 @@ import { RANKINGS } from '../data/rankings';
 
 interface Props {
   heading?: string;
-  headingTag?: 'h1' | 'h2';
+  subtitle?: string;
+  headingLevel?: 'h1' | 'h2';
 }
 
-const { heading = '추천 플랫폼 순위', headingTag = 'h2' } = Astro.props;
-const HeadingTag = headingTag;
+const {
+  heading = '주요 플랫폼 순위',
+  subtitle = '혜택 및 이용 편의 기준 안내',
+  headingLevel = 'h2',
+} = Astro.props;
 ---
 
 <section class="rank-section" aria-label={heading}>
   <div class="section-head">
-    <HeadingTag>{heading}</HeadingTag>
-    <span>안내 기준 업데이트</span>
+    {headingLevel === 'h1' ? <h1>{heading}</h1> : <h2>{heading}</h2>}
+    <span>{subtitle}</span>
   </div>
 
   <div class="rank-list">
     {RANKINGS.map((item) => (
       <article class="rank-card">
-        <span class="rank-num">{item.rank}</span>
-        <div class="rank-logo">
-          <img src={item.logoSrc} alt={item.name} loading="lazy" />
+        <div class="rank-num">{item.rank}</div>
+
+        <div class="rank-logo" aria-hidden="true">
+          <span
+            style="font-size:14px;font-weight:800;letter-spacing:0.06em;color:var(--text-main);"
+          >
+            {item.logoText}
+          </span>
         </div>
+
         <div class="rank-body">
           <div class="rank-title-row">
             <span class="site-name">{item.name}</span>
@@ -31,12 +41,13 @@ const HeadingTag = headingTag;
           </div>
           <p class="rank-desc">{item.description}</p>
         </div>
+
         <div
           class="outbound-trigger"
-          data-join={item.joinKey}
           role="button"
           tabindex="0"
-          aria-label={`${item.name} 이동 페이지 열기`}
+          data-join={item.joinKey}
+          aria-label={`${item.name} 바로가기`}
         >
           바로가기
         </div>
