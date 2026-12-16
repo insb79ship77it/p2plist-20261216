@@ -1,0 +1,75 @@
+---
+// src/pages/info/[slug].astro
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getPublishedInfoPosts, type InfoPost } from '../../utils/posts';
+
+export async function getStaticPaths() {
+  const allPosts = await getCollection('info');
+  const publishedPosts = getPublishedInfoPosts(allPosts);
+
+  return publishedPosts.map((post) => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+
+interface Props {
+  post: InfoPost;
+}
+
+const { post } = Astro.props;
+const { Content } = await post.render();
+---
+
+<BaseLayout
+  title={`${post.data.title} | 정보 블로그`}
+  description={post.data.summary}
+  activePath="/info"
+>
+  <main class="container" style="padding:36px 0 64px;">
+    <article style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:28px 24px;">
+      <div style="font-size:12px;color:var(--text-muted);margin-bottom:8px;">
+        작성일: {post.data.pubDate.slice(0, 10)}
+      </div>
+      <h1 style="font-size:24px;font-weight:700;line-height:1.35;margin-bottom:12px;">
+        {post.data.title}
+      </h1>
+      <p style="font-size:14px;color:var(--text-sub);padding-bottom:20px;margin-bottom:24px;border-bottom:1px solid var(--border);">
+        {post.data.summary}
+      </p>
+
+      <div class="article-body">
+        <Content />
+      </div>
+
+      <div style="margin-top:32px;padding-top:20px;border-top:1px solid var(--border);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:14px;font-weight:600;">
+        <a href="/info" style="color:var(--accent);">← 글 목록으로</a>
+        <a href="/" style="color:var(--text-sub);">전체 순위 보기</a>
+      </div>
+    </article>
+  </main>
+</BaseLayout>
+
+<style is:global>
+  .article-body h2 {
+    font-size: 18px;
+    font-weight: 700;
+    margin: 24px 0 10px;
+  }
+  .article-body p {
+    font-size: 15px;
+    color: var(--text-sub);
+    margin-bottom: 14px;
+  }
+  .article-body ul,
+  .article-body ol {
+    padding-left: 20px;
+    margin-bottom: 16px;
+    color: var(--text-sub);
+  }
+  .article-body li {
+    margin-bottom: 6px;
+    font-size: 15px;
+  }
+</style>
