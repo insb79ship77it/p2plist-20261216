@@ -2,7 +2,6 @@
 // src/pages/info/index.astro
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import RankList from '../../components/RankList.astro';
 import { getPublishedInfoPosts } from '../../utils/posts';
 
 const allPosts = await getCollection('info');
@@ -15,7 +14,6 @@ const publishedPosts = getPublishedInfoPosts(allPosts);
   activePath="/info"
 >
   <main class="container">
-    <RankList heading="추천 플랫폼 순위" headingTag="h2" />
 
     <section class="content-section" aria-label="정보 블로그 글 목록">
       <div class="content-header">
