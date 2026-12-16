@@ -334,12 +334,12 @@ const NAV_ITEMS = [
 /* P2P 사이트 이용 가이드 섹션 (CSS 전용 디자인 요소) */
 .guide-section {
   margin-top: 20px;
-  padding: 36px 0 68px;
+  padding: 32px 0 64px;
   border-top: 1px solid var(--border);
 }
 
 .guide-header {
-  margin-bottom: 24px;
+  margin-bottom: 20px;
 }
 
 .guide-eyebrow {
@@ -348,113 +348,77 @@ const NAV_ITEMS = [
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--accent);
-  background: var(--accent-soft);
-  border: 1px solid #fed7aa;
+  color: var(--text-sub);
+  background: #f3f4f6;
+  border: 1px solid var(--border);
   padding: 3px 9px;
   border-radius: 4px;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 .guide-header h2 {
-  font-size: 20px;
+  font-size: 19px;
   font-weight: 700;
-  letter-spacing: -0.015em;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 
 .guide-header p {
   font-size: 14px;
   color: var(--text-sub);
-  max-width: 680px;
 }
 
 .guide-grid {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
 }
 
 .guide-card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-left: 4px solid var(--guide-accent, var(--accent));
   border-radius: 10px;
-  padding: 20px 22px;
-}
-
-.guide-card-top {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 10px;
-}
-
-.guide-step {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 30px;
-  height: 24px;
-  padding: 0 7px;
-  border-radius: 5px;
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  color: var(--guide-accent, var(--accent));
-  background: var(--guide-tint, var(--accent-soft));
-  flex-shrink: 0;
+  padding: 18px 20px;
 }
 
 .guide-card h3 {
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 700;
   color: var(--text-main);
-  letter-spacing: -0.01em;
+  margin-bottom: 8px;
 }
 
 .guide-card p {
   font-size: 14px;
   color: var(--text-sub);
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 
 .guide-points {
   list-style: none;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px 16px;
-  padding-top: 12px;
-  border-top: 1px solid #f1f3f5;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 10px;
+  border-top: 1px solid #f3f4f6;
 }
 
 .guide-points li {
-  position: relative;
-  padding-left: 12px;
   font-size: 13px;
-  color: var(--text-main);
-}
-
-.guide-points li::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 8px;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--guide-accent, var(--accent));
+  color: var(--text-sub);
 }
 
 .guide-note-box {
-  margin-top: 20px;
-  background: #ffffff;
+  margin-top: 16px;
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 16px 20px;
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
+}
+
+.guide-note-box p {
+  font-size: 13px;
+  color: var(--text-sub);
+  margin: 0;
 }
 
 .guide-note-tag {
